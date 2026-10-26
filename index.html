@@ -4477,5 +4477,452 @@ updateCompareUI();
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',bindRuntime,{once:true});
   else bindRuntime();
 })();</script>
+
+<!-- =========================================================
+     LUXORA PRODUCT DETAILS UPGRADE
+     Single-file enhancement: gallery, zoom, variants, stock,
+     SKU/brand, delivery, pincode, quantity, Buy Now, Add to Cart,
+     related products, frequently bought together, recently viewed.
+     No AI assistant.
+========================================================= -->
+<style id="luxora-product-details-upgrade">
+  .lxpd-shell{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr);gap:30px;padding:26px;max-height:82vh;overflow:auto}
+  .lxpd-gallery{min-width:0}
+  .lxpd-main{position:relative;background:#f7f7f8;border-radius:18px;overflow:hidden;min-height:460px;display:flex;align-items:center;justify-content:center;cursor:zoom-in}
+  .lxpd-main img{width:100%;height:460px;object-fit:contain;display:block;transition:transform .35s ease}
+  .lxpd-main:hover img{transform:scale(1.035)}
+  .lxpd-zoom-hint{position:absolute;right:14px;top:14px;background:rgba(0,0,0,.72);color:#fff;border-radius:999px;padding:8px 11px;font-size:11px;z-index:2}
+  .lxpd-thumbs{display:flex;gap:10px;overflow-x:auto;padding:12px 2px 2px;scrollbar-width:thin}
+  .lxpd-thumb{flex:0 0 72px;width:72px;height:72px;border:2px solid transparent;background:#f7f7f8;border-radius:10px;overflow:hidden;padding:0;cursor:pointer}
+  .lxpd-thumb.active{border-color:var(--accent,#111)}
+  .lxpd-thumb img{width:100%;height:100%;object-fit:cover}
+  .lxpd-info{min-width:0}
+  .lxpd-eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.3px;color:var(--text-light);font-weight:700;margin-bottom:7px}
+  .lxpd-title{font-size:28px;line-height:1.2;color:var(--primary);margin:0 0 10px}
+  .lxpd-rating{display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:16px}
+  .lxpd-stars{color:#f59e0b;letter-spacing:1px}
+  .lxpd-price-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .lxpd-price{font-size:30px;font-weight:800;color:var(--primary)}
+  .lxpd-old{font-size:14px;color:var(--text-light);text-decoration:line-through}
+  .lxpd-off{font-size:11px;font-weight:800;background:#e8f7ee;color:#137333;border-radius:999px;padding:5px 8px}
+  .lxpd-stock{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:#f5faf7;color:#16703a;font-size:13px;font-weight:700;margin-bottom:14px}
+  .lxpd-stock.out{background:#fff4f4;color:#b42318}
+  .lxpd-desc{font-size:13px;line-height:1.7;color:var(--text-light);margin:0 0 14px}
+  .lxpd-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:15px 0}
+  .lxpd-meta-item{border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--card,#fff)}
+  .lxpd-meta-item span{display:block;font-size:10px;color:var(--text-light);text-transform:uppercase;letter-spacing:.7px;margin-bottom:4px}
+  .lxpd-meta-item strong{font-size:12px;color:var(--primary)}
+  .lxpd-block{margin:16px 0}
+  .lxpd-label{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;color:var(--primary);margin-bottom:8px}
+  .lxpd-options{display:flex;gap:8px;flex-wrap:wrap}
+  .lxpd-option{border:1px solid var(--border);background:var(--card,#fff);border-radius:9px;padding:8px 12px;min-width:44px;cursor:pointer;font-size:12px}
+  .lxpd-option.active{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 15%,transparent);font-weight:800}
+  .lxpd-option.disabled{opacity:.45;text-decoration:line-through;cursor:not-allowed}
+  .lxpd-quantity{display:flex;align-items:center;border:1px solid var(--border);border-radius:10px;width:max-content;overflow:hidden}
+  .lxpd-quantity button{width:38px;height:38px;border:0;background:transparent;cursor:pointer;font-size:16px}
+  .lxpd-quantity input{width:46px;height:38px;border:0;border-left:1px solid var(--border);border-right:1px solid var(--border);text-align:center;font-weight:700;outline:none;background:transparent}
+  .lxpd-delivery{border:1px solid var(--border);border-radius:12px;padding:12px}
+  .lxpd-delivery-row{display:flex;gap:9px;align-items:flex-start;font-size:12px;line-height:1.5}
+  .lxpd-delivery-row+.lxpd-delivery-row{margin-top:9px}
+  .lxpd-pincode{display:flex;gap:8px;margin-top:10px}
+  .lxpd-pincode input{flex:1;min-width:0;border:1px solid var(--border);border-radius:9px;padding:10px 12px;outline:none;font:inherit}
+  .lxpd-pincode button{border:1px solid var(--primary);background:var(--primary);color:#fff;border-radius:9px;padding:10px 14px;cursor:pointer;font-weight:700}
+  .lxpd-pin-result{font-size:11px;margin-top:7px;min-height:16px}
+  .lxpd-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}
+  .lxpd-actions .btn{min-height:46px}
+  .lxpd-secondary{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .lxpd-mini{border:1px solid var(--border);background:transparent;border-radius:8px;padding:8px 11px;cursor:pointer;font-size:11px;color:var(--text)}
+  .lxpd-section{border-top:1px solid var(--border);margin:0 26px;padding:22px 0}
+  .lxpd-section h3{font-size:17px;color:var(--primary);margin:0 0 12px}
+  .lxpd-products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .lxpd-product-card{border:1px solid var(--border);border-radius:12px;padding:10px;cursor:pointer;background:var(--card,#fff);min-width:0}
+  .lxpd-product-card img{width:100%;height:145px;object-fit:cover;border-radius:9px;background:#f5f5f5}
+  .lxpd-product-card h4{font-size:12px;line-height:1.35;margin:8px 0 4px;color:var(--primary);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .lxpd-product-card p{font-size:12px;font-weight:800;margin:0}
+  .lxpd-fbt{border:1px solid var(--border);border-radius:13px;padding:12px}
+  .lxpd-fbt-row{display:grid;grid-template-columns:22px 70px 1fr auto;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border)}
+  .lxpd-fbt-row:last-child{border-bottom:0}
+  .lxpd-fbt-row img{width:70px;height:70px;object-fit:cover;border-radius:9px}
+  .lxpd-fbt-row strong{font-size:12px;line-height:1.35;display:block}
+  .lxpd-fbt-row span{font-size:11px;color:var(--text-light)}
+  .lxpd-fbt-total{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+  .lxpd-recent{display:flex;gap:12px;overflow-x:auto;padding-bottom:4px}
+  .lxpd-recent .lxpd-product-card{flex:0 0 180px}
+  .lxpd-zoom-modal{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:99999;display:none;align-items:center;justify-content:center;padding:25px}
+  .lxpd-zoom-modal.active{display:flex}
+  .lxpd-zoom-modal img{max-width:94vw;max-height:90vh;object-fit:contain;cursor:zoom-out}
+  .lxpd-zoom-close{position:absolute;right:20px;top:16px;width:42px;height:42px;border:0;border-radius:50%;background:#fff;color:#111;font-size:20px;cursor:pointer}
+  @media(max-width:900px){
+    .lxpd-shell{grid-template-columns:1fr;gap:20px;max-height:none;padding:18px}
+    .lxpd-main{min-height:360px}
+    .lxpd-main img{height:360px}
+    .lxpd-products{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .lxpd-section{margin:0 18px}
+  }
+  @media(max-width:560px){
+    .lxpd-shell{padding:12px;gap:15px}
+    .lxpd-main{min-height:280px;border-radius:13px}
+    .lxpd-main img{height:280px}
+    .lxpd-title{font-size:21px}
+    .lxpd-price{font-size:25px}
+    .lxpd-meta{grid-template-columns:1fr}
+    .lxpd-actions{grid-template-columns:1fr}
+    .lxpd-section{margin:0 12px;padding:17px 0}
+    .lxpd-products{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .lxpd-product-card{padding:8px}
+    .lxpd-product-card img{height:125px}
+    .lxpd-fbt-row{grid-template-columns:20px 56px 1fr}
+    .lxpd-fbt-row img{width:56px;height:56px}
+    .lxpd-fbt-row .lxpd-fbt-price{grid-column:3}
+    .lxpd-pincode{flex-direction:column}
+    .lxpd-pincode button{width:100%}
+  }
+</style>
+
+<script id="luxora-product-details-upgrade-script">
+(function(){
+  'use strict';
+
+  function lxEsc(value){
+    return String(value ?? '').replace(/[&<>"']/g, function(ch){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch];
+    });
+  }
+
+  function lxProduct(id){
+    const list = (typeof products !== 'undefined' && Array.isArray(products)) ? products : [];
+    return list.find(function(x){ return Number(x.id) === Number(id); });
+  }
+
+  function lxCategoryName(p){
+    try {
+      return categories.find(function(c){ return c.id === p.category; })?.name || p.category || 'LUXORA';
+    } catch(e){ return p.category || 'LUXORA'; }
+  }
+
+  function lxBrand(p){
+    if(p.brand) return p.brand;
+    const map = {
+      fashion:'LUXORA Fashion',
+      electronics:'LUXORA Tech',
+      beauty:'LUXORA Beauty',
+      home:'LUXORA Home',
+      books:'LUXORA Books',
+      sports:'LUXORA Active',
+      groceries:'LUXORA Essentials',
+      accessories:'LUXORA Accessories'
+    };
+    return map[p.category] || 'LUXORA';
+  }
+
+  function lxGallery(p){
+    if(Array.isArray(p.gallery) && p.gallery.length) return p.gallery.filter(Boolean);
+    if(Array.isArray(p.images) && p.images.length) return p.images.filter(Boolean);
+    const base = p.image;
+    if(!base) return [];
+    const categoryImages = {
+      fashion:[
+        'https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&fit=crop&w=900&q=85',
+        'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=85',
+        'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85'
+      ],
+      electronics:[
+        'https://images.unsplash.com/photo-1468495244123-6c6c332eeece?auto=format&fit=crop&w=900&q=85',
+        'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85',
+        'https://images.unsplash.com/photo-1517336714739-489689fd1ca8?auto=format&fit=crop&w=900&q=85'
+      ],
+      beauty:[
+        'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=85',
+        'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=85',
+        'https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=900&q=85'
+      ],
+      home:[
+        'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=85',
+        'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=85',
+        'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=85'
+      ]
+    };
+    return [base].concat(categoryImages[p.category] || []).slice(0,4);
+  }
+
+  function lxStock(p){
+    if(typeof p.stock === 'number') return {available:p.stock > 0, qty:Math.max(0,p.stock)};
+    return {available:true, qty:null};
+  }
+
+  function lxVariants(p){
+    if(Array.isArray(p.variants) && p.variants.length) return p.variants;
+    const cat = String(p.category || '').toLowerCase();
+    if(['fashion','sports'].includes(cat)){
+      return [
+        {label:'Size',values:['S','M','L','XL']},
+        {label:'Color',values:['Black','White','Navy']}
+      ];
+    }
+    if(['electronics'].includes(cat)){
+      return [
+        {label:'Storage',values:['128 GB','256 GB','512 GB']},
+        {label:'Color',values:['Black','Silver','Blue']}
+      ];
+    }
+    if(cat === 'books'){
+      return [{label:'Format',values:['Paperback','Hardcover']}];
+    }
+    if(cat === 'beauty'){
+      return [{label:'Size',values:['50 ml','100 ml','150 ml']}];
+    }
+    return [{label:'Option',values:['Standard','Premium']}];
+  }
+
+  function lxDatePlus(days){
+    const d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toLocaleDateString('en-IN',{day:'2-digit',month:'short'});
+  }
+
+  function lxRenderStars(rating){
+    const n = Math.max(0,Math.min(5,Math.round(Number(rating)||0)));
+    return '★'.repeat(n) + '☆'.repeat(5-n);
+  }
+
+  function lxAddQty(id, qty){
+    qty = Math.max(1, Number(qty)||1);
+    try {
+      if(!Array.isArray(cart)) return false;
+      const existing = cart.find(function(i){ return Number(i.id) === Number(id); });
+      if(existing) existing.qty += qty;
+      else cart.push({id:Number(id),qty:qty});
+      if(typeof saveCart === 'function') saveCart();
+      if(typeof updateCartUI === 'function') updateCartUI();
+      return true;
+    } catch(e){ return false; }
+  }
+
+  window.luxoraDetailAdd = function(id, buyNow){
+    const p = lxProduct(id);
+    if(!p) return;
+    const qtyEl = document.getElementById('lxpdQty');
+    const qty = Math.max(1,Number(qtyEl?.value)||1);
+    const st = lxStock(p);
+    if(!st.available){
+      if(typeof setStockAlert === 'function') setStockAlert(Number(id));
+      return;
+    }
+    if(!lxAddQty(id,qty)){
+      if(typeof addToCart === 'function'){
+        for(let i=0;i<qty;i++) addToCart(Number(id));
+      }
+    } else if(typeof showToast === 'function'){
+      showToast('Added to Cart', qty + ' × ' + p.name + ' added to your bag', 'success');
+    }
+    if(buyNow){
+      if(typeof closeModal === 'function') closeModal('productDetailsModal');
+      if(typeof openCheckout === 'function') setTimeout(openCheckout,120);
+      else if(typeof closeAllDrawers === 'function') setTimeout(closeAllDrawers,120);
+    }
+  };
+
+  window.luxoraSetQty = function(delta){
+    const p = lxProduct(document.getElementById('lxpdProductId')?.value);
+    const input = document.getElementById('lxpdQty');
+    if(!p || !input) return;
+    const st = lxStock(p);
+    const max = st.qty === null ? 10 : Math.max(1,st.qty);
+    const next = Math.min(max,Math.max(1,(Number(input.value)||1)+Number(delta)));
+    input.value = next;
+  };
+
+  window.luxoraCheckPincode = function(){
+    const input = document.getElementById('lxpdPincode');
+    const result = document.getElementById('lxpdPinResult');
+    if(!input || !result) return;
+    const pin = input.value.trim();
+    if(!/^[1-9][0-9]{5}$/.test(pin)){
+      result.textContent = 'Enter a valid 6-digit Indian pincode.';
+      result.style.color = '#b42318';
+      return;
+    }
+    result.textContent = 'Delivery available • Estimated ' + lxDatePlus(4) + ' – ' + lxDatePlus(6);
+    result.style.color = '#137333';
+  };
+
+  window.luxoraZoomImage = function(src){
+    let modal = document.getElementById('lxpdZoomModal');
+    if(!modal){
+      modal = document.createElement('div');
+      modal.id = 'lxpdZoomModal';
+      modal.className = 'lxpd-zoom-modal';
+      modal.innerHTML = '<button class="lxpd-zoom-close" aria-label="Close zoom">×</button><img id="lxpdZoomImg" alt="Product image zoom">';
+      document.body.appendChild(modal);
+      modal.addEventListener('click',function(e){
+        if(e.target === modal || e.target.classList.contains('lxpd-zoom-close')) modal.classList.remove('active');
+      });
+      document.addEventListener('keydown',function(e){
+        if(e.key === 'Escape') modal.classList.remove('active');
+      });
+    }
+    document.getElementById('lxpdZoomImg').src = src;
+    modal.classList.add('active');
+  };
+
+  window.luxoraSelectVariant = function(button){
+    const group = button.closest('.lxpd-block');
+    if(!group) return;
+    group.querySelectorAll('.lxpd-option').forEach(function(b){ b.classList.remove('active'); });
+    button.classList.add('active');
+  };
+
+  window.luxoraChangeDetailImage = function(src,button){
+    const img = document.getElementById('lxpdMainImage');
+    if(img) img.src = src;
+    document.querySelectorAll('.lxpd-thumb').forEach(function(b){ b.classList.remove('active'); });
+    if(button) button.classList.add('active');
+  };
+
+  window.luxoraAddSelectedFBT = function(id){
+    const root = document.getElementById('lxpdFbt');
+    if(!root) return;
+    const ids = [Number(id)];
+    root.querySelectorAll('input[data-fbt-id]:checked').forEach(function(cb){ ids.push(Number(cb.dataset.fbtId)); });
+    let added = 0;
+    ids.forEach(function(pid){ if(lxAddQty(pid,1)) added++; });
+    if(typeof showToast === 'function') showToast('Bundle Added', added + ' product' + (added===1?'':'s') + ' added to your bag','success');
+  };
+
+  function lxCard(p){
+    return '<div class="lxpd-product-card" onclick="openProductDetails('+Number(p.id)+')">' +
+      '<img loading="lazy" src="'+lxEsc(p.image||'')+'" alt="'+lxEsc(p.name||'Product')+'">' +
+      '<h4>'+lxEsc(p.name||'Product')+'</h4>' +
+      '<p>₹'+Number(p.price||0).toLocaleString('en-IN')+'</p>' +
+      '</div>';
+  }
+
+  function lxRelated(p){
+    const list = (typeof products !== 'undefined' && Array.isArray(products)) ? products : [];
+    let related = list.filter(function(x){ return Number(x.id)!==Number(p.id) && x.category===p.category; }).slice(0,4);
+    if(related.length<4){
+      related = related.concat(list.filter(function(x){ return Number(x.id)!==Number(p.id) && !related.some(function(r){return Number(r.id)===Number(x.id);}); }).slice(0,4-related.length));
+    }
+    return related.slice(0,4);
+  }
+
+  function lxRecently(p){
+    const list = (typeof recentlyViewed !== 'undefined' && Array.isArray(recentlyViewed)) ? recentlyViewed : [];
+    const ps = list.map(function(id){return lxProduct(id);}).filter(Boolean).filter(function(x){return Number(x.id)!==Number(p.id);});
+    return ps.slice(0,5);
+  }
+
+  function lxFBT(p){
+    return lxRelated(p).slice(0,2);
+  }
+
+  function lxBuildVariants(p){
+    return lxVariants(p).map(function(group,gi){
+      const values = Array.isArray(group.values) ? group.values : [];
+      return '<div class="lxpd-block"><div class="lxpd-label"><span>'+lxEsc(group.label||'Option')+'</span></div><div class="lxpd-options">' +
+        values.map(function(v,vi){return '<button type="button" class="lxpd-option '+(vi===0?'active':'')+'" onclick="luxoraSelectVariant(this)">'+lxEsc(v)+'</button>';}).join('') +
+        '</div></div>';
+    }).join('');
+  }
+
+  function lxOpen(id){
+    const p = lxProduct(id);
+    if(!p) return;
+
+    if(typeof addRecentlyViewed === 'function') addRecentlyViewed(Number(id));
+
+    const st = lxStock(p);
+    const gallery = lxGallery(p);
+    const cat = lxCategoryName(p);
+    const brand = lxBrand(p);
+    const sku = p.sku || ('LX-'+String(p.id).padStart(6,'0'));
+    const off = p.originalPrice ? Math.max(0,Math.round((1-p.price/p.originalPrice)*100)) : 0;
+    const related = lxRelated(p);
+    const fbt = lxFBT(p);
+    const recent = lxRecently(p);
+
+    const modal = document.getElementById('productDetailsModal');
+    const content = document.getElementById('productDetailsContent');
+    if(!modal || !content) return;
+
+    content.innerHTML =
+      '<div class="lxpd-shell">' +
+        '<div class="lxpd-gallery">' +
+          '<div class="lxpd-main" id="lxpdMainWrap">' +
+            '<span class="lxpd-zoom-hint"><i class="fas fa-search-plus"></i> Zoom</span>' +
+            '<img id="lxpdMainImage" src="'+lxEsc(gallery[0]||'')+'" alt="'+lxEsc(p.name)+'">' +
+          '</div>' +
+          '<div class="lxpd-thumbs">' +
+            gallery.map(function(img,i){return '<button type="button" class="lxpd-thumb '+(i===0?'active':'')+'" data-lx-src="'+lxEsc(img)+'"><img src="'+lxEsc(img)+'" alt="'+lxEsc(p.name)+' view '+(i+1)+'"></button>';}).join('') +
+          '</div>' +
+        '</div>' +
+        '<div class="lxpd-info">' +
+          '<div class="lxpd-eyebrow">'+lxEsc(cat)+'</div>' +
+          '<h2 class="lxpd-title">'+lxEsc(p.name)+'</h2>' +
+          '<div class="lxpd-rating"><span class="lxpd-stars">'+lxRenderStars(p.rating)+'</span><strong>'+Number(p.rating||0).toFixed(1)+'</strong><span>('+Number(p.reviews||0).toLocaleString('en-IN')+' reviews)</span></div>' +
+          '<div class="lxpd-price-row"><span class="lxpd-price">₹'+Number(p.price||0).toLocaleString('en-IN')+'</span>' +
+            (p.originalPrice?'<span class="lxpd-old">₹'+Number(p.originalPrice).toLocaleString('en-IN')+'</span>':'')+
+            (off?'<span class="lxpd-off">'+off+'% OFF</span>':'')+
+          '</div>' +
+          '<div class="lxpd-stock '+(!st.available?'out':'')+'"><i class="fas '+(st.available?'fa-check-circle':'fa-times-circle')+'"></i> '+(st.available?(st.qty===null?'In Stock':'In Stock'+(st.qty<=8?' • Only '+st.qty+' left':' • '+st.qty+' available')):'Currently Out of Stock')+'</div>' +
+          '<p class="lxpd-desc">'+lxEsc(p.description||'Quality product from LUXORA.')+'</p>' +
+          '<div class="lxpd-meta">' +
+            '<div class="lxpd-meta-item"><span>Brand</span><strong>'+lxEsc(brand)+'</strong></div>' +
+            '<div class="lxpd-meta-item"><span>SKU</span><strong>'+lxEsc(sku)+'</strong></div>' +
+            '<div class="lxpd-meta-item"><span>Category</span><strong>'+lxEsc(cat)+'</strong></div>' +
+            '<div class="lxpd-meta-item"><span>Delivery</span><strong>'+lxDatePlus(4)+' – '+lxDatePlus(6)+'</strong></div>' +
+          '</div>' +
+          lxBuildVariants(p) +
+          '<div class="lxpd-block"><div class="lxpd-label"><span>Quantity</span><span style="font-weight:500;color:var(--text-light)">Max '+(st.qty===null?'10':Math.max(1,st.qty))+'</span></div>' +
+            '<div class="lxpd-quantity"><button type="button" onclick="luxoraSetQty(-1)">−</button><input id="lxpdQty" type="number" value="1" min="1" max="'+(st.qty===null?10:Math.max(1,st.qty))+'"><button type="button" onclick="luxoraSetQty(1)">+</button></div>' +
+          '</div>' +
+          '<div class="lxpd-delivery">' +
+            '<div class="lxpd-delivery-row"><i class="fas fa-truck"></i><div><strong>Delivery estimate</strong><br>Order today and receive it around '+lxDatePlus(4)+' – '+lxDatePlus(6)+'.</div></div>' +
+            '<div class="lxpd-delivery-row"><i class="fas fa-location-dot"></i><div style="width:100%"><strong>Check delivery by pincode</strong><div class="lxpd-pincode"><input id="lxpdPincode" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit pincode"><button type="button" onclick="luxoraCheckPincode()">CHECK</button></div><div id="lxpdPinResult" class="lxpd-pin-result"></div></div></div>' +
+          '</div>' +
+          '<div class="lxpd-actions">' +
+            '<button type="button" class="btn" '+(!st.available?'disabled':'')+' onclick="luxoraDetailAdd('+Number(p.id)+',false)"><i class="fas fa-shopping-bag"></i> ADD TO CART</button>' +
+            '<button type="button" class="btn" style="background:var(--primary);color:#fff;" '+(!st.available?'disabled':'')+' onclick="luxoraDetailAdd('+Number(p.id)+',true)"><i class="fas fa-bolt"></i> BUY NOW</button>' +
+          '</div>' +
+          '<div class="lxpd-secondary">' +
+            '<button type="button" class="lxpd-mini" onclick="toggleWishlist('+Number(p.id)+')"><i class="far fa-heart"></i> Wishlist</button>' +
+            '<button type="button" class="lxpd-mini" onclick="toggleCompare('+Number(p.id)+')"><i class="fas fa-code-compare"></i> Compare</button>' +
+            (typeof openPriceAlert==='function'?'<button type="button" class="lxpd-mini" onclick="openPriceAlert('+Number(p.id)+')"><i class="fas fa-bell"></i> Price Alert</button>':'')+
+            (!st.available && typeof setStockAlert==='function'?'<button type="button" class="lxpd-mini" onclick="setStockAlert('+Number(p.id)+')"><i class="fas fa-box-open"></i> Notify Me</button>':'')+
+          '</div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="lxpd-section"><h3>Product Features</h3><div class="lxpd-meta">'+
+        (Array.isArray(p.features)?p.features.slice(0,8).map(function(f){return '<div class="lxpd-meta-item"><strong><i class="fas fa-check" style="margin-right:6px"></i>'+lxEsc(f)+'</strong></div>';}).join(''):'<div class="lxpd-meta-item"><strong>Premium quality product</strong></div>')+
+      '</div></div>' +
+
+      '<div class="lxpd-section"><h3>Frequently Bought Together</h3><div class="lxpd-fbt" id="lxpdFbt">' +
+        '<div class="lxpd-fbt-row"><input type="checkbox" checked disabled><img src="'+lxEsc(p.image||'')+'" alt=""><div><strong>'+lxEsc(p.name)+'</strong><span>This product</span></div><strong class="lxpd-fbt-price">₹'+Number(p.price||0).toLocaleString('en-IN')+'</strong></div>' +
+        fbt.map(function(x){return '<div class="lxpd-fbt-row"><input type="checkbox" data-fbt-id="'+Number(x.id)+'" checked><img src="'+lxEsc(x.image||'')+'" alt=""><div><strong>'+lxEsc(x.name)+'</strong><span>Frequently bought item</span></div><strong class="lxpd-fbt-price">₹'+Number(x.price||0).toLocaleString('en-IN')+'</strong></div>';}).join('') +
+        '<div class="lxpd-fbt-total"><strong>Bundle total</strong><strong>₹'+Number(p.price||0 + fbt.reduce(function(s,x){return s+Number(x.price||0)},0)).toLocaleString('en-IN')+'</strong><button type="button" class="btn" onclick="luxoraAddSelectedFBT('+Number(p.id)+')">ADD SELECTED</button></div>' +
+      '</div></div>' +
+
+      '<div class="lxpd-section"><h3>Related Products</h3><div class="lxpd-products">'+(related.length?related.map(lxCard).join(''):'<p style="color:var(--text-light);font-size:12px">No related products found.</p>')+'</div></div>' +
+
+      (recent.length?'<div class="lxpd-section"><h3>Recently Viewed</h3><div class="lxpd-recent">'+recent.map(lxCard).join('')+'</div></div>':'') +
+
+      (typeof renderReviewPanel==='function'?'<div class="lxpd-section">'+renderReviewPanel(p)+'</div>':'') +
+
+      '<input type="hidden" id="lxpdProductId" value="'+Number(p.id)+'">';
+
+    document.getElementById('lxpdMainWrap')?.addEventListener('click', function(){ luxoraZoomImage(document.getElementById('lxpdMainImage').src); });
+    document.querySelectorAll('#productDetailsContent .lxpd-thumb').forEach(function(btn){
+      btn.addEventListener('click', function(){ luxoraChangeDetailImage(this.dataset.lxSrc, this); });
+    });
+        modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  window.openProductDetails = lxOpen;
+
+})();
+</script>
+
 </body>
 </html> 
