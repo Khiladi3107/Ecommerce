@@ -671,10 +671,16 @@ section { padding: 40px 0; }
 }
 .countdown-box .num { display: block; font-size: 20px; font-weight: 700; color: var(--accent); }
 .countdown-box .label { font-size: 10px; text-transform: uppercase; opacity: 0.7; }
-.deal-grid {
+/* .deal-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 20px;
+} */
+.deal-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
 }
 .banner-grid {
   display: grid;
@@ -706,11 +712,18 @@ section { padding: 40px 0; }
 .banner-content h3 { color: var(--white); font-size: 24px; margin-bottom: 5px; }
 .banner-content p { font-size: 14px; margin-bottom: 15px; opacity: 0.9; }
 .banner-content .btn { padding: 8px 20px; font-size: 12px; }
-.products-grid {
+/* .products-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 25px;
+} */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
 }
+
 .product-card {
   background: var(--white);
   border-radius: var(--radius);
@@ -1855,7 +1868,9 @@ section { scroll-margin-top: 130px; }
 .banner-content h3 { color: #fffefa; }
 
 /* Product catalogue */
-.products-grid { grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); gap: 18px; }
+/* .products-grid { grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); gap: 18px; } */
+.products-grid {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; width: 100%;}
 .product-card {
   border: 1px solid #ebe7df; border-radius: 3px; background: #fffefa;
   box-shadow: none; transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
@@ -1986,6 +2001,29 @@ footer .social-icons a { border: 1px solid #454238; border-radius: 50%; }
   }
 }
 :focus-visible { outline: 2px solid #b18b4c; outline-offset: 3px; }
+
+/* LUXORA PRODUCT GRID - FINAL FIX */
+
+/* Desktop: 5 products per row */
+#productsGrid {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+}
+
+/* Tablet: 3 products per row */
+@media (max-width: 1024px) {
+    #productsGrid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+}
+
+/* Mobile: 2 products per row */
+@media (max-width: 768px) {
+    #productsGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
 
 </style>
 </head>
@@ -3619,7 +3657,7 @@ let currentSlide = 0;
 let selectedPayment = 'card';
 let checkoutStep = 1;
 let currentPage = 1;
-const itemsPerPage = 8;
+const itemsPerPage = 10;
 
 // ===== INIT =====
 function init() {
@@ -3760,7 +3798,7 @@ function productCardHTML(p) {
 
 // ===== RENDER DEALS =====
 function renderDeals() {
-  const deals = products.filter(p => p.badge === 'sale' || p.badge === 'hot').slice(0, 4);
+  const deals = products.filter(p => p.badge === 'sale' || p.badge === 'hot').slice(0, 5);
   document.getElementById('dealGrid').innerHTML = deals.map(p => productCardHTML(p)).join('');
 }
 
