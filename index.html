@@ -2,8 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>LUXORA - Your Universe of Shopping</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUXORA — Your Universe of Shopping</title>
+<meta name="description" content="Explore fashion, lifestyle and everyday essentials at LUXORA.">
+<meta name="theme-color" content="#111827">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -1547,6 +1550,62 @@ footer {
 .filter-summary { margin:-12px 0 18px; font-size:12px; color:var(--text-light); }
 .recent-section { padding-top:45px; }
 .recent-section .products-grid { grid-template-columns:repeat(5,1fr); }
+
+/* Collapsible Recently Viewed section — isolated to this feature only */
+.recent-toggle {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:0;
+  background:transparent;
+  color:inherit;
+  text-align:left;
+  border:0;
+  width:100%;
+}
+.recent-toggle-text { display:block; }
+.recent-toggle .section-title { margin:0; }
+.recent-toggle .section-subtitle { margin-top:5px; }
+.recent-toggle-icon {
+  flex:0 0 auto;
+  margin-bottom:10px;
+  color:var(--text-light);
+  font-size:14px;
+  transition:transform .25s ease, color .25s ease;
+}
+.recent-toggle:hover .recent-toggle-icon { color:var(--accent); }
+.recent-toggle[aria-expanded="true"] .recent-toggle-icon { transform:rotate(180deg); }
+.recent-count {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:23px;
+  height:23px;
+  padding:0 6px;
+  margin-left:6px;
+  border-radius:20px;
+  background:rgba(212,175,55,.15);
+  color:var(--primary);
+  font:600 12px 'Poppins',sans-serif;
+  vertical-align:middle;
+}
+.recently-viewed-content {
+  max-height:0;
+  overflow:hidden;
+  opacity:0;
+  margin-top:0;
+  pointer-events:none;
+  transition:max-height .35s ease, opacity .25s ease, margin-top .25s ease;
+}
+.recently-viewed-content.is-open {
+  max-height:3000px;
+  opacity:1;
+  margin-top:10px;
+  pointer-events:auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .recent-toggle-icon, .recently-viewed-content { transition:none; }
+}
 .product-detail { display:grid; grid-template-columns:1.05fr 1fr; gap:35px; padding:10px; }
 .detail-gallery { min-width:0; }
 .detail-main-image { height:430px; border-radius:12px; overflow:hidden; background:#f1f5f9; border:1px solid var(--border); }
@@ -1603,6 +1662,24 @@ footer {
 .track-modal .modal{max-width:720px}.track-header{padding:24px 28px;background:var(--primary);color:var(--white)}.track-header h3{margin:0 0 5px}.track-header p{margin:0;font-size:12px;opacity:.75}.tracking-timeline{padding:28px}.track-step{display:flex;gap:15px;position:relative;padding-bottom:25px}.track-step:last-child{padding-bottom:0}.track-step:not(:last-child)::after{content:'';position:absolute;left:14px;top:30px;width:2px;height:calc(100% - 5px);background:var(--border)}.track-step.done:not(:last-child)::after{background:var(--accent)}.track-dot{width:30px;height:30px;flex:0 0 30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--bg);border:2px solid var(--border);color:var(--text-light);z-index:1}.track-step.done .track-dot{background:var(--accent);border-color:var(--accent);color:var(--primary-dark)}.track-step.current .track-dot{box-shadow:0 0 0 5px rgba(212,175,55,.16)}.track-step h4{margin:2px 0 4px;color:var(--primary);font-size:13px}.track-step p{margin:0;color:var(--text-light);font-size:11px}.track-actions{display:flex;gap:10px;padding:0 28px 28px;flex-wrap:wrap}.track-actions .btn{flex:1;min-width:180px}
 @media(max-width:600px){.coupon-row{flex-direction:column}.saved-item{align-items:flex-start}.saved-item-actions{width:100%}.saved-item-actions .mini-btn{flex:1}.tracking-timeline{padding:22px 18px}.track-header{padding:20px}.track-actions{padding:0 18px 22px}}
 
+
+/* LUXORA single-file demo disclosures and accessibility polish */
+.demo-notice {
+  display:flex; align-items:flex-start; gap:10px; padding:13px 15px;
+  margin:12px 0 18px; border:1px solid rgba(190,142,48,.38);
+  border-radius:12px; background:rgba(190,142,48,.09);
+  color:var(--text, #222); font-size:12px; line-height:1.55;
+}
+.demo-notice i { color:#b8892d; margin-top:2px; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+  outline:3px solid rgba(190,142,48,.65); outline-offset:3px;
+}
+img { max-width:100%; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important;
+    animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+}
+
 </style>
 
 <style id="sprint3-styles">
@@ -1628,7 +1705,304 @@ footer {
 </script>
 <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
 <link rel="dns-prefetch" href="//images.unsplash.com">
+<style id="luxora-premium-refresh">
+
+/* ==========================================================
+   LUXORA PREMIUM EDITORIAL REFRESH — frontend-only layer
+   Existing product data, IDs, and feature logic are preserved.
+========================================================== */
+:root {
+  --primary: #171714;
+  --primary-dark: #10100f;
+  --accent: #c6a66b;
+  --accent-hover: #a8874e;
+  --text: #292923;
+  --text-light: #77766e;
+  --white: #fffefa;
+  --bg: #f7f6f2;
+  --border: #e8e4da;
+  --shadow-sm: 0 3px 14px rgba(29, 27, 20, .045);
+  --shadow-md: 0 12px 30px rgba(29, 27, 20, .075);
+  --shadow-lg: 0 22px 55px rgba(29, 27, 20, .12);
+  --shadow-premium: 0 28px 80px rgba(20, 19, 15, .18);
+  --radius: 5px;
+  --transition: all .28s cubic-bezier(.2,.7,.2,1);
+}
+html { scroll-behavior: smooth; scroll-padding-top: 135px; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 14px;
+  letter-spacing: .005em;
+  -webkit-font-smoothing: antialiased;
+}
+h1,h2,h3,h4,h5,h6 {
+  color: var(--primary);
+  letter-spacing: -.025em;
+}
+.container { max-width: 1380px; padding-left: 30px; padding-right: 30px; }
+.luxora-skip-link {
+  position: fixed; left: 16px; top: -70px; z-index: 10001;
+  padding: 12px 18px; background: var(--primary); color: #fff;
+  border: 1px solid var(--accent); border-radius: 3px;
+}
+.luxora-skip-link:focus { top: 16px; }
+
+/* Announcement strip and navigation */
+.top-bar {
+  background: #11110f;
+  border: 0;
+  color: #d8d4ca;
+  padding: 9px 0;
+  font-size: 10px;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.top-bar .marquee { color: #d8bd8a; font-weight: 500; }
+.top-links a { font-size: 10px; letter-spacing: .07em; }
+.header {
+  background: rgba(255,254,250,.96);
+  border-bottom: 1px solid rgba(198,166,107,.22);
+  box-shadow: 0 5px 24px rgba(20,19,15,.035);
+  backdrop-filter: blur(18px);
+}
+.header-main { padding: 19px 0; gap: 34px; }
+.logo { gap: 12px; font-family: "Playfair Display",serif; font-size: 25px; letter-spacing: .13em; }
+.logo small { font-family: "Poppins",sans-serif; font-size: 8px; letter-spacing: .22em; color: #8c826f; }
+.logo-icon {
+  width: 39px; height: 39px; border-radius: 50%;
+  background: #171714; color: #d7bd8c; font-size: 16px;
+  box-shadow: none;
+}
+.search-bar {
+  max-width: 540px; border: 1px solid #e4dfd3; border-radius: 3px;
+  background: #fff; overflow: visible;
+}
+.search-bar input {
+  min-height: 46px; padding: 0 17px; font-size: 12px;
+  background: transparent; color: #24231f;
+}
+.search-bar button { width: 48px; background: #171714; color: #d8bd8a; }
+.search-bar button:hover { background: #343329; }
+.header-actions { gap: 22px; }
+.header-action { color: #4e4b42; font-size: 11px; letter-spacing: .035em; }
+.header-action > i { color: #a68a59; }
+.nav { background: #fffefa; border-top: 1px solid #f0ede6; }
+.nav-menu { justify-content: center; gap: 8px; }
+.nav-menu > li > a {
+  padding: 14px 16px; font-size: 10px; font-weight: 600;
+  letter-spacing: .105em; text-transform: uppercase; color: #454238;
+}
+.nav-menu > li > a:hover, .nav-menu > li:hover > a { color: #a17f48; }
+.mega-menu { border: 1px solid #eee9df; box-shadow: var(--shadow-lg); }
+
+/* Editorial hero */
+.hero-slider { overflow: hidden; background: #1b1a17; }
+.hero-slide::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(13,13,12,.76) 0%, rgba(13,13,12,.36) 48%, rgba(13,13,12,.04) 100%);
+  pointer-events: none;
+}
+.hero-content { max-width: 650px; padding: clamp(28px,5vw,72px); }
+.hero-tag {
+  display: inline-flex; padding: 8px 12px; border: 1px solid rgba(221,195,145,.65);
+  color: #e4c995; background: rgba(18,18,16,.2);
+  font-size: 9px; letter-spacing: .2em; font-weight: 600;
+}
+.hero-content h1 {
+  color: #fffefa; font-size: clamp(38px,5.4vw,72px);
+  line-height: 1.02; letter-spacing: -.045em; margin: 18px 0;
+}
+.hero-content p { color: rgba(255,254,250,.82); font-size: 14px; max-width: 430px; }
+.hero-price { color: #e5c992; font-size: 17px; margin: 22px 0; }
+.hero-content .btn, .btn {
+  border-radius: 2px; background: #c6a66b; color: #171714;
+  padding: 14px 25px; font-size: 10px; font-weight: 700;
+  letter-spacing: .15em; text-transform: uppercase;
+  transition: var(--transition);
+}
+.hero-content .btn:hover, .btn:hover {
+  background: #e0c28b; color: #111; transform: translateY(-2px);
+  box-shadow: 0 9px 24px rgba(0,0,0,.14);
+}
+.hero-dots button, .hero-dot { border-radius: 0; }
+
+/* Sections, category tiles and banners */
+section { scroll-margin-top: 130px; }
+.section-title { font-size: clamp(25px,3vw,34px); letter-spacing: -.035em; }
+.section-subtitle { color: #898579; font-size: 11px; letter-spacing: .04em; }
+.categories-grid { gap: 15px; }
+.category-card {
+  border: 1px solid #eae5da; border-radius: 3px; background: #fffefa;
+  box-shadow: none; padding: 27px 15px; transition: var(--transition);
+}
+.category-card:hover {
+  border-color: #c6a66b; box-shadow: var(--shadow-md);
+  transform: translateY(-5px);
+}
+.category-card h3 { font-size: 13px; }
+.category-card i, .category-card .category-icon { color: #a88b59; }
+.deal-section {
+  border-radius: 3px; padding: clamp(22px,4vw,44px);
+  background: #191916; border: 1px solid #29271f;
+}
+.deal-section .section-title { color: #fffefa; }
+.deal-section .countdown-box { border: 1px solid rgba(221,195,145,.32); border-radius: 2px; }
+.banner-grid { gap: 14px; }
+.banner-card { border-radius: 3px; overflow: hidden; }
+.banner-card::before { background: linear-gradient(0deg,rgba(12,12,10,.68),rgba(12,12,10,.04)); }
+.banner-content h3 { color: #fffefa; }
+
+/* Product catalogue */
+.products-grid { grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); gap: 18px; }
+.product-card {
+  border: 1px solid #ebe7df; border-radius: 3px; background: #fffefa;
+  box-shadow: none; transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.product-card:hover {
+  transform: translateY(-5px); border-color: #d7c49f; box-shadow: var(--shadow-md);
+}
+.product-image { height: 265px; background: #f0eee8; }
+.product-image img { transition: transform .65s cubic-bezier(.2,.7,.2,1); }
+.product-card:hover .product-image img { transform: scale(1.045); }
+.product-info { padding: 17px 17px 19px; }
+.product-category {
+  color: #9b835c; font-size: 9px; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase;
+}
+.product-name {
+  font-family: "Poppins",sans-serif; font-size: 13px; font-weight: 500;
+  line-height: 1.5; letter-spacing: -.01em; color: #282720;
+}
+.product-rating { margin: 8px 0; font-size: 11px; }
+.product-rating .stars { color: #b38b4f; letter-spacing: 1px; }
+.product-price { gap: 8px; }
+.price-current { color: #171714; font-size: 16px; font-weight: 700; }
+.price-old { color: #99958b; font-size: 11px; }
+.product-badge { border-radius: 2px; letter-spacing: .08em; font-size: 9px; }
+.product-actions-top .action-icon {
+  border-radius: 2px; background: rgba(255,254,250,.95);
+  box-shadow: 0 3px 12px rgba(0,0,0,.08);
+}
+.product-actions-top .action-icon:hover, .product-actions-top .action-icon.active {
+  background: #171714; color: #e0c28b;
+}
+.product-card .btn, .product-card button { border-radius: 2px; }
+
+/* Controls and content surfaces */
+input, select, textarea {
+  border-radius: 2px !important; border-color: #ded9ce !important;
+  color: #282720; font-family: "Poppins",sans-serif;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: #b79761 !important; box-shadow: 0 0 0 3px rgba(198,166,107,.13) !important;
+}
+button { transition: var(--transition); }
+button:disabled { cursor: not-allowed; opacity: .55; }
+.filter-panel, .account-dropdown, .search-suggestions {
+  border: 1px solid #ebe5d9; border-radius: 3px; box-shadow: var(--shadow-lg);
+}
+.pagination-container button, .pagination-container a { border-radius: 2px; }
+.recent-section, .save-later-section { border-color: #e9e4d9; }
+.view-all { color: #987a4a; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+
+/* Cart, modals and checkout */
+.drawer-overlay { background: rgba(15,15,13,.56); backdrop-filter: blur(3px); }
+.cart-drawer, .modal {
+  border-radius: 3px; background: #fffefa; box-shadow: var(--shadow-premium);
+}
+.cart-drawer { border-left: 1px solid #e7e0d2; }
+.modal-header, .cart-header { border-bottom: 1px solid #eee9df; }
+.modal h2, .modal h3 { letter-spacing: -.03em; }
+.checkout-steps .active, .checkout-step.active { color: #a17f48; }
+.demo-notice {
+  border-radius: 3px; border-color: rgba(177,139,76,.4);
+  background: #f8f1e4; color: #55452c;
+}
+
+/* Footer */
+footer {
+  background: #151512; color: #c7c2b6;
+  border-top: 1px solid #2b2921; padding-top: 65px;
+}
+footer h4 { color: #e7d4ae; font-family: "Poppins",sans-serif; font-size: 11px; letter-spacing: .15em; text-transform: uppercase; }
+footer a, footer p { color: #aaa69b; }
+footer a:hover { color: #e1c38f; }
+footer .logo { color: #fffefa; }
+footer .logo small { color: #c6a66b; }
+footer .logo-icon { background: #c6a66b; color: #171714; }
+footer .social-icons a { border: 1px solid #454238; border-radius: 50%; }
+
+/* Responsive refinement */
+@media (max-width: 1024px) {
+  .container { padding-left: 22px; padding-right: 22px; }
+  .header-main { gap: 18px; }
+  .header-actions { gap: 13px; }
+  .banner-grid { height: 430px; }
+  .footer-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 28px; }
+}
+@media (max-width: 768px) {
+  html { scroll-padding-top: 90px; }
+  .container { padding-left: 16px; padding-right: 16px; }
+  .top-bar { padding: 7px 0; }
+  .top-links { display: none; }
+  .top-bar .marquee { font-size: 9px; letter-spacing: .06em; }
+  .header-main { padding: 12px 0; gap: 12px; flex-wrap: wrap; }
+  .logo { font-size: 21px; }
+  .logo-icon { width: 34px; height: 34px; }
+  .search-bar { order: 5; flex: 1 0 100%; max-width: none; }
+  .header-actions { margin-left: auto; gap: 13px; }
+  .header-action span { font-size: 0; }
+  .header-action > i { font-size: 18px; }
+  .hero-content { padding: 35px 24px; }
+  .hero-content h1 { font-size: clamp(34px,9vw,52px); }
+  .hero-content p { font-size: 12px; }
+  .categories-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 9px; }
+  .category-card { padding: 18px 8px; }
+  .products-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .product-image { height: clamp(150px,48vw,235px); }
+  .product-info { padding: 12px; }
+  .product-name { font-size: 11px; }
+  .price-current { font-size: 14px; }
+  .deal-section { padding: 20px 14px; }
+  .banner-grid { height: auto; grid-template-columns: 1fr 1fr; }
+  .banner-card:first-child { grid-column: 1 / -1; min-height: 210px; }
+  .banner-card { min-height: 160px; }
+  .footer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 25px 18px; }
+  .cart-drawer { width: min(100%,420px); right: -110%; }
+}
+@media (max-width: 420px) {
+  .categories-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .products-grid { gap: 8px; }
+  .product-image { height: 155px; }
+  .product-info { padding: 10px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after {
+    scroll-behavior: auto !important; animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important; transition-duration: .01ms !important;
+  }
+}
+:focus-visible { outline: 2px solid #b18b4c; outline-offset: 3px; }
+
+</style>
 </head>
+
+<script>
+/* LUXORA reliability patch: safely read browser storage without crashing the app. */
+function luxoraSafeRead(key, fallback) {
+  try {
+    const raw = window.localStorage.getItem(key);
+    return raw === null ? fallback : JSON.parse(raw);
+  } catch (error) {
+    console.warn('[LUXORA] Could not read saved data for:', key);
+    return fallback;
+  }
+}
+</script>
+
 <body>
 
 <!-- INTRO SPLASH SCREEN -->
@@ -1670,7 +2044,7 @@ footer {
         <div>LUXORA<small>UNIVERSE OF SHOPPING</small></div>
       </a>
       <div class="search-bar">
-        <input type="text" id="searchInput" placeholder="Search for products, brands and more...">
+        <input type="search" id="searchInput" aria-label="Search products" placeholder="Search products, brands and more...">
         <button onclick="performSearch()"><i class="fas fa-search"></i></button>
         <div class="search-suggestions" id="searchSuggestions"></div>
       </div>
@@ -1736,7 +2110,8 @@ footer {
 </header>
 
 <!-- MAIN CONTENT -->
-<main>
+<a class="luxora-skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content">
   <div class="container">
 
     <!-- HERO SLIDER -->
@@ -1896,12 +2271,26 @@ footer {
     <section class="recent-section" id="recentlyViewedSection" style="display:none;">
       <div class="section-head">
         <div>
-          <h2 class="section-title">Recently Viewed</h2>
-          <p class="section-subtitle">Pick up where you left off</p>
+          <button
+            type="button"
+            class="recent-toggle"
+            id="recentlyViewedToggle"
+            aria-expanded="false"
+            aria-controls="recentlyViewedContent"
+            onclick="toggleRecentlyViewed()"
+          >
+            <span class="recent-toggle-text">
+              <h2 class="section-title">Recently Viewed <span class="recent-count" id="recentlyViewedCount">0</span></h2>
+              <p class="section-subtitle">Pick up where you left off</p>
+            </span>
+            <i class="fas fa-chevron-down recent-toggle-icon" id="recentlyViewedToggleIcon" aria-hidden="true"></i>
+          </button>
         </div>
         <a href="#" class="view-all" onclick="clearRecentlyViewed(); return false;">Clear <i class="fas fa-times"></i></a>
       </div>
-      <div class="products-grid" id="recentlyViewedGrid"></div>
+      <div class="recently-viewed-content" id="recentlyViewedContent">
+        <div class="products-grid" id="recentlyViewedGrid"></div>
+      </div>
     </section>
 
     <!-- SAVED FOR LATER -->
@@ -2081,6 +2470,11 @@ footer {
       </div>
     </div>
   </div>
+
+<div class="luxora-demo-disclaimer" role="note" style="margin-top:22px;padding:13px 15px;border-top:1px solid rgba(255,255,255,.12);color:#aaa69b;font-size:11px;line-height:1.6;">
+  <strong style="color:#e1c38f;">Demo store notice:</strong> This version runs in your browser only. Orders, account data and payment selections are not processed by a real store or payment provider.
+</div>
+
 </footer>
 
 <!-- CART DRAWER -->
@@ -2238,6 +2632,10 @@ footer {
             <div><h4>Cash on Delivery</h4><p>Pay when you receive</p></div>
           </div>
         </div>
+        <div class="demo-notice" role="note">
+          <i class="fas fa-info-circle" aria-hidden="true"></i>
+          <span><strong>Demo checkout:</strong> this standalone HTML has no payment gateway or server. Do not enter real card, UPI, or banking details. Orders are stored in this browser only.</span>
+        </div>
         <div id="paymentDetails">
           <div class="form-group"><label>Card Number</label><input type="text" placeholder="1234 5678 9012 3456" maxlength="19"></div>
           <div class="form-row">
@@ -2281,13 +2679,13 @@ footer {
       <div class="checkout-step" data-step="4">
         <div class="order-success">
           <div class="success-icon"><i class="fas fa-check"></i></div>
-          <h2>Order Placed Successfully!</h2>
-          <p>Thank you for shopping with Luxora. Your order has been confirmed.</p>
+          <h2>Demo Order Saved</h2>
+          <p>Thank you for trying Luxora. This demo order is saved only in this browser and has not been sent to a store.</p>
           <div class="order-id-box">
             <div class="label">Order ID</div>
             <div class="value" id="orderIdDisplay">#LX000000</div>
           </div>
-          <p style="font-size: 13px;">A confirmation email has been sent. You can track your order in "My Orders".</p>
+          <p style="font-size: 13px;">No confirmation email or real shipment is created in this demo. Your sample order appears in "My Orders" on this device.</p>
           <div style="display: flex; gap: 10px; justify-content: center; margin-top: 20px; flex-wrap: wrap;">
             <button class="btn" onclick="openOrders(); closeModal('checkoutModal');">VIEW ORDERS</button>
             <button class="btn btn-outline" style="background: transparent; color: var(--text); border-color: var(--border);" onclick="closeModal('checkoutModal')">CONTINUE SHOPPING</button>
@@ -3207,13 +3605,13 @@ const categories = [
 ];
 
 // ===== STATE =====
-let cart = JSON.parse(localStorage.getItem('luxora_cart') || '[]');
-let wishlist = JSON.parse(localStorage.getItem('luxora_wishlist') || '[]');
-let orders = JSON.parse(localStorage.getItem('luxora_orders') || '[]');
-let user = JSON.parse(localStorage.getItem('luxora_user') || 'null');
-let recentlyViewed = JSON.parse(localStorage.getItem('luxora_recently_viewed') || '[]');
-let savedForLater = JSON.parse(localStorage.getItem('luxora_saved_for_later') || '[]');
-let appliedCoupon = JSON.parse(localStorage.getItem('luxora_coupon') || 'null');
+let cart = luxoraSafeRead('luxora_cart', []);
+let wishlist = luxoraSafeRead('luxora_wishlist', []);
+let orders = luxoraSafeRead('luxora_orders', []);
+let user = luxoraSafeRead('luxora_user', null);
+let recentlyViewed = luxoraSafeRead('luxora_recently_viewed', []);
+let savedForLater = luxoraSafeRead('luxora_saved_for_later', []);
+let appliedCoupon = luxoraSafeRead('luxora_coupon', null);
 let activeFilters = { minPrice: '', maxPrice: '', rating: 0, discount: 0, inStock: false, saleOnly: false };
 let currentCategory = 'all';
 let currentSort = 'popular';
@@ -3340,7 +3738,7 @@ function productCardHTML(p) {
           <div class="action-icon" onclick="event.stopPropagation(); openProductDetails(${p.id})"><i class="fas fa-eye"></i></div>
           <div class="action-icon" onclick="event.stopPropagation(); toggleCompare(${p.id})" title="Compare"><i class="fas fa-code-compare"></i></div>
         </div>
-        <img src="${p.image}" alt="${p.name}" loading="lazy">
+        <img src="${p.image}" alt="${p.name}" loading="lazy" decoding="async">
       </div>
       <div class="product-info">
         <div class="product-category">${catName}</div>
@@ -3456,13 +3854,35 @@ function addRecentlyViewed(id) {
   localStorage.setItem('luxora_recently_viewed', JSON.stringify(recentlyViewed));
   renderRecentlyViewed();
 }
+function toggleRecentlyViewed() {
+  const toggle = document.getElementById('recentlyViewedToggle');
+  const content = document.getElementById('recentlyViewedContent');
+  if (!toggle || !content) return;
+
+  const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+  toggle.setAttribute('aria-expanded', String(!isExpanded));
+  content.classList.toggle('is-open', !isExpanded);
+}
+
 function renderRecentlyViewed() {
   const section = document.getElementById('recentlyViewedSection');
   const grid = document.getElementById('recentlyViewedGrid');
+  const count = document.getElementById('recentlyViewedCount');
   if (!section || !grid) return;
+
   const items = recentlyViewed.map(id => products.find(p => p.id === id)).filter(Boolean);
   section.style.display = items.length ? '' : 'none';
   grid.innerHTML = items.map(p => productCardHTML(p)).join('');
+  if (count) count.textContent = items.length;
+
+  // Keep the section collapsed by default to avoid adding extra page clutter.
+  // Do not reset the user's open/closed choice while the section is being refreshed.
+  if (!items.length) {
+    const toggle = document.getElementById('recentlyViewedToggle');
+    const content = document.getElementById('recentlyViewedContent');
+    if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    if (content) content.classList.remove('is-open');
+  }
 }
 function clearRecentlyViewed() {
   recentlyViewed = [];
@@ -3837,7 +4257,7 @@ function switchAuthTab(tab) {
 function handleLogin(e) {
   e.preventDefault();
   const email = document.getElementById('loginEmail').value;
-  const stored = JSON.parse(localStorage.getItem('luxora_users') || '[]');
+  const stored = luxoraSafeRead('luxora_users', []);
   const found = stored.find(u => u.email === email);
   if (found) {
     user = found;
@@ -3860,7 +4280,7 @@ function handleSignup(e) {
     email: document.getElementById('signupEmail').value,
     phone: document.getElementById('signupPhone').value
   };
-  const stored = JSON.parse(localStorage.getItem('luxora_users') || '[]');
+  const stored = luxoraSafeRead('luxora_users', []);
   stored.push(user);
   localStorage.setItem('luxora_users', JSON.stringify(stored));
   localStorage.setItem('luxora_user', JSON.stringify(user));
@@ -4037,7 +4457,7 @@ function placeOrder() {
     payment: selectedPayment,
     coupon: appliedCoupon ? { code: appliedCoupon.code, label: appliedCoupon.label } : null,
     totals,
-    status: 'processing',
+    status: 'demo-local-only',
     trackingStep: 1
   };
   orders.unshift(order);
@@ -4050,7 +4470,7 @@ function placeOrder() {
   document.getElementById('orderIdDisplay').textContent = '#' + orderId;
   checkoutStep = 4;
   updateCheckoutSteps();
-  showToast('Order Placed!', 'Your order has been confirmed', 'success');
+  showToast('Demo order saved', 'Saved in this browser only. No payment was processed.', 'info');
 }
 
 // ===== ORDERS =====
@@ -4612,7 +5032,7 @@ updateCompareUI();
       groceries:'LUXORA Essentials',
       accessories:'LUXORA Accessories'
     };
-    return map[p.category] || 'LUXORA';
+    return map[p.category] || 'LUXORA';a
   }
 
   function lxGallery(p){
@@ -4763,7 +5183,7 @@ updateCompareUI();
     }
     document.getElementById('lxpdZoomImg').src = src;
     modal.classList.add('active');
-  };
+  };0
 
   window.luxoraSelectVariant = function(button){
     const group = button.closest('.lxpd-block');
@@ -4900,7 +5320,7 @@ updateCompareUI();
       '<div class="lxpd-section"><h3>Frequently Bought Together</h3><div class="lxpd-fbt" id="lxpdFbt">' +
         '<div class="lxpd-fbt-row"><input type="checkbox" checked disabled><img src="'+lxEsc(p.image||'')+'" alt=""><div><strong>'+lxEsc(p.name)+'</strong><span>This product</span></div><strong class="lxpd-fbt-price">₹'+Number(p.price||0).toLocaleString('en-IN')+'</strong></div>' +
         fbt.map(function(x){return '<div class="lxpd-fbt-row"><input type="checkbox" data-fbt-id="'+Number(x.id)+'" checked><img src="'+lxEsc(x.image||'')+'" alt=""><div><strong>'+lxEsc(x.name)+'</strong><span>Frequently bought item</span></div><strong class="lxpd-fbt-price">₹'+Number(x.price||0).toLocaleString('en-IN')+'</strong></div>';}).join('') +
-        '<div class="lxpd-fbt-total"><strong>Bundle total</strong><strong>₹'+Number(p.price||0 + fbt.reduce(function(s,x){return s+Number(x.price||0)},0)).toLocaleString('en-IN')+'</strong><button type="button" class="btn" onclick="luxoraAddSelectedFBT('+Number(p.id)+')">ADD SELECTED</button></div>' +
+        '<div class="lxpd-fbt-total"><strong>Bundle total</strong><strong>₹'+(Number(p.price||0) + fbt.reduce(function(s,x){return s+Number(x.price||0)},0)).toLocaleString('en-IN')+'</strong><button type="button" class="btn" onclick="luxoraAddSelectedFBT('+Number(p.id)+')">ADD SELECTED</button></div>' +
       '</div></div>' +
 
       '<div class="lxpd-section"><h3>Related Products</h3><div class="lxpd-products">'+(related.length?related.map(lxCard).join(''):'<p style="color:var(--text-light);font-size:12px">No related products found.</p>')+'</div></div>' +
