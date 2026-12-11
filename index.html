@@ -2234,6 +2234,7 @@ function luxoraSafeRead(key, fallback) {
             <a href="#" class="btn">Shop Now</a>
           </div>
         </div>
+
         <div class="banner-card" style="background-image: url('https://images.unsplash.com/photo-1490114538077-0a7f8cb49891?w=800&q=80');" onclick="filterCategory('fashion')">
           <div class="banner-content">
             <h3>Trending Fashion</h3>
@@ -2241,6 +2242,7 @@ function luxoraSafeRead(key, fallback) {
             <a href="#" class="btn">Explore</a>
           </div>
         </div>
+
         <div class="banner-card" style="background-image: url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=800&q=80');" onclick="filterCategory('beauty')">
           <div class="banner-content">
             <h3>Beauty Picks</h3>
@@ -2248,7 +2250,36 @@ function luxoraSafeRead(key, fallback) {
             <a href="#" class="btn">Shop</a>
           </div>
         </div>
-      </div>
+
+        <div class="banner-card"
+             style="background-image: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800&q=85');"
+             onclick="filterCategory('home')">
+          <div class="banner-content">
+            <h3>Home & Living</h3>
+            <p>Refresh your space with style</p>
+            <a href="#productsSection"
+               class="btn"
+               onclick="event.stopPropagation(); filterCategory('home'); return false;">
+               EXPLORE
+            </a>
+          </div>
+        </div>
+        
+        <div class="banner-card"
+             style="background-image: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=85');"
+             onclick="filterCategory('sports')">
+          <div class="banner-content">
+            <h3>Sports & Fitness</h3>
+            <p>Everything for an active lifestyle</p>
+            <a href="#productsSection"
+               class="btn"
+               onclick="event.stopPropagation(); filterCategory('sports'); return false;">
+               SHOP NOW
+            </a>
+          </div>
+        </div>
+
+      </div>      
     </section>
 
     <!-- TRENDING PRODUCTS -->
